@@ -1,0 +1,25 @@
+name: maude-safety-medtech-app
+description: Post Market Surveillance App for FDA Medical Device Safety Signal Detection & Monitoring
+
+# Resources configuration
+resources:
+  - name: maude-safety-app
+    description: Medical Device Safety Surveillance Application
+    properties:
+      env:
+        - name: NODE_ENV
+          value: production
+
+# App configuration
+command:
+  # Install dependencies and build the app
+  - npm install
+  - npm run build
+  
+# Serve the built app using a simple HTTP server
+port: 8000
+
+static_assets:
+  # Serve the built Vite app from the dist directory
+  url_prefix: "/"
+  local_path: "./dist"
